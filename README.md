@@ -2,6 +2,8 @@
 
 A Simple CLI for Szkopuł.
 
+![demo](assets/demo.gif)
+
 ## Installation
 
 
