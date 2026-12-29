@@ -6,7 +6,7 @@ description = "A Simple CLI for Szkopuł"
 repository = "https://github.com/yesdisown/szk"
 readme = "README.md"
 license = "MIT"
-keywords = ["szkopul", "oioioi", "cli", "competitive-programming"]
+keywords = ["szkopul", "oioioi", "cli", "competitive"]
 categories = ["command-line-utilities"]
 
 [dependencies]
