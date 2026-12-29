@@ -254,6 +254,7 @@ impl LiveSpinner {
 
 struct Outcome {
     success: bool,
+    partial: bool,
     label: String,
 }
 
@@ -359,7 +360,13 @@ impl Ui {
 
     fn finish(&mut self, outcome: &Outcome) {
         if self.interactive {
-            let color = if outcome.success { "1;32" } else { "1;31" };
+            let color = if outcome.success {
+                "1;32"
+            } else if outcome.partial {
+                "1;33"
+            } else {
+                "1;31"
+            };
             let line = self.style.paint(color, &outcome.label);
             if let Some(live) = self.live.take() {
                 live.finish(&line);
@@ -817,6 +824,7 @@ fn evaluate_submission(submission: &ApiSubmission) -> SubmissionState {
     if let Some(score) = submission.score {
         return SubmissionState::Final(Outcome {
             success: score >= 100.0,
+            partial: score > 0.0 && score < 100.0,
             label: format!("Verdict: {} pts", format_score(score)),
         });
     }
@@ -824,14 +832,17 @@ fn evaluate_submission(submission: &ApiSubmission) -> SubmissionState {
         "?" | "INI" | "INI_OK" | "INI_ERR" | "" => SubmissionState::Pending,
         "CE" => SubmissionState::Final(Outcome {
             success: false,
+            partial: false,
             label: "Verdict: Compilation error".to_string(),
         }),
         "SE" => SubmissionState::Final(Outcome {
             success: false,
+            partial: false,
             label: "Verdict: Judge error".to_string(),
         }),
         other => SubmissionState::Final(Outcome {
             success: false,
+            partial: false,
             label: format!("Verdict: {}", status_label(other)),
         }),
     }
